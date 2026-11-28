@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Larch brand palette */
+  --color-larch-gold: #FFC15E;
+  --color-larch-green: #4C5D4F;
+  --color-larch-slate: #435058;
+  --color-larch-gray: #EBEBEB;
+  --color-larch-cream: #F9F8F4;
+  --color-larch-blue: #438FF7;
+  --color-larch-orange: #FF7759;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-larch-slate);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-larch-gold) 35%, transparent);
+    color: var(--color-larch-slate);
+  }
+}

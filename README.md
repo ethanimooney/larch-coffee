@@ -1,7 +1,34 @@
-# Vue 3 + Vite
+# larch coffee
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A personal coffee journal and knowledge site built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com).
 
-## Recommended IDE Setup
+## Commands
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Installs dependencies |
+| `npm run dev` | Starts local dev server |
+| `npm run build` | Builds the static production site to `./dist/` |
+| `npm run preview` | Previews the production build locally |
+
+## Adding a New Post
+
+Create a new Markdown file in `src/content/posts/` with frontmatter:
+
+```markdown
+---
+title: "Post Title"
+date: 2026-11-27
+category: "roaster-spotlight" # "roaster-spotlight" | "brew-guide" | "journal"
+roaster: "Roaster Name"
+location: "City, State"
+tastingNotes: ["Chocolate", "Citrus"]
+summary: "Short summary shown on the homepage."
+---
+
+Your coffee notes here...
+```
+
+## Deployment
+
+Connected to **Vercel** (`larch-coffee`) with `www.larch.coffee` and `larch.coffee`. Pushing to `main` automatically builds and deploys to production.

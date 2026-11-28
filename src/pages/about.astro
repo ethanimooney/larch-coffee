@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About"
+  description="About Larch Coffee—a personal space for sharing roaster discoveries, tasting notes, and coffee brewing knowledge."
+>
+  <article class="space-y-10">
+    <header>
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-larch-green/15 bg-larch-cream px-3 py-1 text-xs font-bold tracking-wide text-larch-green uppercase"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-larch-gold"></span>
+        About Larch
+      </div>
+
+      <h1
+        class="mt-5 text-3xl font-extrabold tracking-tight text-larch-green sm:text-4xl"
+      >
+        A notebook for coffee curiosity.
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-larch-slate/85 sm:text-lg">
+        Larch Coffee started as a way to share favorite bags of coffee with
+        friends—pairing each roast with the story of the roaster and the local
+        cafe where it came from.
+      </p>
+    </header>
+
+    <div
+      class="space-y-6 border-t border-larch-slate/10 pt-8 text-base leading-relaxed text-larch-slate/90"
+    >
+      <p>
+        Now it's growing into a home for everything I love learning about
+        coffee: the craft of small-batch roasting, dialing in pour-over and
+        espresso at home, understanding origins and processing methods, and
+        celebrating the Pacific Northwest cafes that make coffee culture special.
+      </p>
+
+      <div class="grid gap-4 pt-2 sm:grid-cols-2">
+        <div class="rounded-2xl border border-larch-slate/12 bg-larch-cream/70 p-5">
+          <h2 class="text-sm font-extrabold tracking-wide text-larch-green uppercase">
+            Roaster Spotlights
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-larch-slate/80">
+            Stories behind independent roasters, their history, and tasting
+            notes from standout bags.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-larch-slate/12 bg-larch-cream/70 p-5">
+          <h2 class="text-sm font-extrabold tracking-wide text-larch-green uppercase">
+            Brewing &amp; Craft
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-larch-slate/80">
+            Practical notes on recipes, grind size, water, and technique—written
+            to be approachable, not pretentious.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-larch-slate/10 pt-6">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-larch-green transition-colors hover:text-larch-slate"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to latest writing</span>
+      </a>
+    </div>
+  </article>
+</BaseLayout>

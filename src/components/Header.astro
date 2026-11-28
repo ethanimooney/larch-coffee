@@ -1,0 +1,70 @@
+---
+import logoUrl from "../assets/logo.svg?url";
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+];
+
+const isActive = (href: string) => {
+  if (href === "/") {
+    return currentPath === "/" || currentPath.startsWith("/posts/");
+  }
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<header
+  class="sticky top-0 z-10 border-b border-larch-slate/10 bg-white/85 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4"
+  >
+    <a
+      href="/"
+      class="group flex items-center gap-3 transition-opacity hover:opacity-90"
+    >
+      <img
+        src={logoUrl}
+        alt="Larch Coffee logo"
+        width="30"
+        height="30"
+        class="h-7 w-7 transition-transform duration-200 group-hover:scale-105"
+      />
+      <span class="text-xl font-extrabold tracking-tight sm:text-2xl">
+        <span class="text-larch-gold">larch</span>
+        <span class="text-larch-green"> coffee</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-6">
+      {
+        navLinks.map(({ href, label }) => {
+          const active = isActive(href);
+          return (
+            <a
+              href={href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "relative py-1 text-sm font-semibold transition-colors",
+                active
+                  ? "text-larch-green"
+                  : "text-larch-slate/70 hover:text-larch-green",
+              ]}
+            >
+              {label}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-larch-gold"
+                />
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
