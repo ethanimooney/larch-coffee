@@ -42,7 +42,6 @@ const pageTitle = title === "larch coffee" ? title : `${title} — larch coffee`
         const isDark =
           stored === "dark" || (stored === "system" && prefersDark);
         document.documentElement.classList.toggle("dark", isDark);
-        document.documentElement.dataset.themeMode = stored;
       })();
     </script>
   </head>

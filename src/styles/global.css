@@ -8,10 +8,7 @@
   --color-larch-gold: #FFC15E;
   --color-larch-green: #4C5D4F;
   --color-larch-slate: #435058;
-  --color-larch-gray: #EBEBEB;
   --color-larch-cream: #FAF9F6;
-  --color-larch-blue: #438FF7;
-  --color-larch-orange: #FF7759;
 }
 
 .dark {
@@ -19,7 +16,6 @@
   --color-larch-cream: #1D2320;
   --color-larch-green: #9BB8A0;
   --color-larch-slate: #DCE2E0;
-  --color-larch-gray: #2A322E;
   color-scheme: dark;
 }
 

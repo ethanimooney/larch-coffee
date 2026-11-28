@@ -60,7 +60,7 @@ const neighborhoods = [
 
   <!-- Neighborhood filter -->
   <section aria-label="Filter by neighborhood" class="pb-5">
-    <div class="flex flex-wrap gap-2" id="neighborhood-filters">
+    <div class="flex flex-wrap gap-2">
       {
         neighborhoods.map((neighborhood, i) => (
           <button
@@ -93,15 +93,10 @@ const neighborhoods = [
 
   <!-- Shop list -->
   <section aria-label="Seattle coffee shops">
-    <ul
-      id="shop-list"
-      class="divide-y divide-larch-slate/10 border-t border-larch-slate/10"
-    >
+    <ul class="divide-y divide-larch-slate/10 border-t border-larch-slate/10">
       {
         shops.map((shop) => (
           <li
-            id={`shop-${shop.id}`}
-            data-shop-id={shop.id}
             data-neighborhood={shop.neighborhood}
             class="shop-item flex items-start gap-4 py-4 transition-colors"
           >

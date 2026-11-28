@@ -65,13 +65,11 @@ const isActive = (href: string) => {
         })
       }
 
-      <div class="group relative" id="theme-menu">
+      <div class="group relative">
         <button
-          id="theme-trigger"
           type="button"
           aria-label="Theme preference"
           aria-haspopup="true"
-          aria-expanded="false"
           class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-larch-slate/70 transition-colors hover:bg-larch-cream hover:text-larch-green"
         >
           <!-- Active Light icon -->
@@ -132,7 +130,6 @@ const isActive = (href: string) => {
 
         <!-- Collapsible dropdown (opens on hover / focus / tap) -->
         <div
-          id="theme-dropdown"
           class="pointer-events-none invisible absolute top-full right-0 pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100"
         >
           <div
@@ -228,7 +225,6 @@ const isActive = (href: string) => {
   const applyTheme = (mode: string) => {
     const isDark = mode === "dark" || (mode === "system" && media.matches);
     document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.dataset.themeMode = mode;
 
     triggerIcons.forEach((icon) => {
       icon.classList.toggle("hidden", icon.dataset.triggerIcon !== mode);
