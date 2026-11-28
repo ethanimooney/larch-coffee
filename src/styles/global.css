@@ -1,30 +1,139 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
-
-  /* Larch brand palette */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-larch-bg: #ffffff;
   --color-larch-gold: #FFC15E;
   --color-larch-green: #4C5D4F;
   --color-larch-slate: #435058;
   --color-larch-gray: #EBEBEB;
-  --color-larch-cream: #F9F8F4;
+  --color-larch-cream: #FAF9F6;
   --color-larch-blue: #438FF7;
   --color-larch-orange: #FF7759;
+}
+
+.dark {
+  --color-larch-bg: #151917;
+  --color-larch-cream: #1D2320;
+  --color-larch-green: #9BB8A0;
+  --color-larch-slate: #DCE2E0;
+  --color-larch-gray: #2A322E;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-larch-slate);
-    background-color: #ffffff;
+    background-color: var(--color-larch-bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-larch-gold) 35%, transparent);
+    background-color: color-mix(in srgb, var(--color-larch-gold) 40%, transparent);
     color: var(--color-larch-slate);
   }
+}
+
+/* Custom Larch MapLibre GL Styling */
+.larch-pin {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background-color: #4C5D4F;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(67, 80, 88, 0.3);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dark .larch-pin {
+  background-color: #9BB8A0;
+  border-color: #151917;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.larch-pin:hover,
+.larch-pin--active {
+  background-color: var(--color-larch-gold);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 5px rgba(255, 193, 94, 0.32), 0 3px 10px rgba(67, 80, 88, 0.28);
+}
+
+.maplibregl-map {
+  font-family: var(--font-sans);
+  background: var(--color-larch-cream);
+}
+
+.maplibregl-popup-content {
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-larch-bg);
+  color: var(--color-larch-slate);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-larch-slate) 14%, transparent);
+  line-height: 1.45;
+}
+
+.dark .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--color-larch-bg);
+}
+
+.dark .maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--color-larch-bg);
+}
+
+.dark .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--color-larch-bg);
+}
+
+.dark .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--color-larch-bg);
+}
+
+.maplibregl-popup-close-button {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--color-larch-slate);
+  background: color-mix(in srgb, var(--color-larch-bg) 86%, transparent);
+  backdrop-filter: blur(4px);
+  width: 24px;
+  height: 24px;
+  margin: 8px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: var(--color-larch-green);
+  background: var(--color-larch-bg);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+  border: 1px solid color-mix(in srgb, var(--color-larch-slate) 14%, transparent) !important;
+  background: var(--color-larch-bg) !important;
+  overflow: hidden;
+}
+
+.dark .maplibregl-ctrl-group button {
+  filter: invert(0.88);
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: color-mix(in srgb, var(--color-larch-bg) 75%, transparent) !important;
+  color: var(--color-larch-slate) !important;
+  backdrop-filter: blur(4px);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-larch-green) !important;
 }

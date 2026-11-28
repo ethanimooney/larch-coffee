@@ -5,5 +5,8 @@ export default defineConfig({
   site: "https://www.larch.coffee",
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      exclude: ["maplibre-gl"],
+    },
   },
 });

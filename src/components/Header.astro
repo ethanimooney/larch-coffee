@@ -5,6 +5,7 @@ const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/seattle", label: "Seattle Guide" },
   { href: "/about", label: "About" },
 ];
 
@@ -16,7 +17,7 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-10 bg-white/85 backdrop-blur-md">
+<header class="sticky top-0 z-10 bg-larch-bg/85 backdrop-blur-md transition-colors duration-200">
   <div
     class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4"
   >
@@ -37,7 +38,7 @@ const isActive = (href: string) => {
       </span>
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-6">
+    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-6">
       {
         navLinks.map(({ href, label }) => {
           const active = isActive(href);
@@ -63,6 +64,208 @@ const isActive = (href: string) => {
           );
         })
       }
+
+      <div class="group relative" id="theme-menu">
+        <button
+          id="theme-trigger"
+          type="button"
+          aria-label="Theme preference"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-larch-slate/70 transition-colors hover:bg-larch-cream hover:text-larch-green"
+        >
+          <!-- Active Light icon -->
+          <svg
+            data-trigger-icon="light"
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+
+          <!-- Active Dark icon -->
+          <svg
+            data-trigger-icon="dark"
+            class="hidden h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+
+          <!-- Active System icon -->
+          <svg
+            data-trigger-icon="system"
+            class="hidden h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg>
+        </button>
+
+        <!-- Collapsible dropdown (opens on hover / focus / tap) -->
+        <div
+          id="theme-dropdown"
+          class="pointer-events-none invisible absolute top-full right-0 pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div
+            role="group"
+            aria-label="Choose theme"
+            class="flex flex-col gap-0.5 rounded-xl border border-larch-slate/12 bg-larch-bg p-1 shadow-lg"
+          >
+            <button
+              type="button"
+              data-theme-option="light"
+              class="theme-btn flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-larch-slate/75 transition-colors hover:bg-larch-cream hover:text-larch-green"
+            >
+              <svg
+                class="h-3.5 w-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <span>Light</span>
+            </button>
+
+            <button
+              type="button"
+              data-theme-option="dark"
+              class="theme-btn flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-larch-slate/75 transition-colors hover:bg-larch-cream hover:text-larch-green"
+            >
+              <svg
+                class="h-3.5 w-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <span>Dark</span>
+            </button>
+
+            <button
+              type="button"
+              data-theme-option="system"
+              class="theme-btn flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-larch-slate/75 transition-colors hover:bg-larch-cream hover:text-larch-green"
+            >
+              <svg
+                class="h-3.5 w-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <line x1="8" x2="16" y1="21" y2="21"></line>
+                <line x1="12" x2="12" y1="17" y2="21"></line>
+              </svg>
+              <span>System</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
+
+<script>
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".theme-btn");
+  const triggerIcons =
+    document.querySelectorAll<SVGElement>("[data-trigger-icon]");
+
+  const activeClasses = ["bg-larch-cream", "text-larch-green"];
+  const inactiveClasses = ["text-larch-slate/75"];
+
+  const applyTheme = (mode: string) => {
+    const isDark = mode === "dark" || (mode === "system" && media.matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.dataset.themeMode = mode;
+
+    triggerIcons.forEach((icon) => {
+      icon.classList.toggle("hidden", icon.dataset.triggerIcon !== mode);
+    });
+
+    buttons.forEach((btn) => {
+      const active = btn.dataset.themeOption === mode;
+      btn.setAttribute("aria-pressed", String(active));
+      if (active) {
+        btn.classList.remove(...inactiveClasses);
+        btn.classList.add(...activeClasses);
+      } else {
+        btn.classList.remove(...activeClasses);
+        btn.classList.add(...inactiveClasses);
+      }
+    });
+
+    window.dispatchEvent(
+      new CustomEvent("larch:theme-change", { detail: { dark: isDark, mode } }),
+    );
+  };
+
+  const initialMode = localStorage.getItem("theme") || "light";
+  applyTheme(initialMode);
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.themeOption ?? "light";
+      localStorage.setItem("theme", mode);
+      applyTheme(mode);
+      btn.blur();
+    });
+  });
+
+  media.addEventListener("change", () => {
+    if ((localStorage.getItem("theme") || "light") === "system") {
+      applyTheme("system");
+    }
+  });
+</script>

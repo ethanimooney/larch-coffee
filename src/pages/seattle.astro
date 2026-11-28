@@ -1,0 +1,410 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  GOOGLE_MAPS_LIST_URL,
+  seattleCoffeeShops,
+} from "../data/seattle-coffee";
+import "maplibre-gl/dist/maplibre-gl.css";
+
+const shops = [...seattleCoffeeShops].sort((a, b) =>
+  a.name.localeCompare(b.name),
+);
+
+const neighborhoods = [
+  "All",
+  ...Array.from(new Set(shops.map((s) => s.neighborhood))).sort((a, b) => {
+    if (a === "Multiple") return 1;
+    if (b === "Multiple") return -1;
+    return a.localeCompare(b);
+  }),
+];
+---
+
+<BaseLayout
+  title="Seattle Coffee Guide"
+  description="A personal guide and interactive map of favorite coffee shops and roasters around Seattle."
+>
+  <section class="pb-8">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-larch-green/15 bg-larch-cream px-3 py-1 text-xs font-bold tracking-wide text-larch-green uppercase"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-larch-gold"></span>
+      Seattle Coffee Guide
+    </div>
+
+    <h1
+      class="mt-5 text-3xl font-extrabold tracking-tight text-larch-green sm:text-4xl"
+    >
+      Coffee shops around Seattle.
+    </h1>
+
+    <div
+      class="mt-4 flex flex-wrap items-center justify-between gap-4 text-base leading-relaxed text-larch-slate/85"
+    >
+      <p class="max-w-xl">
+        A running list of {shops.length} coffee shops, roasters, and neighborhood
+        cafes I love around Seattle (and a couple worth the drive north).
+      </p>
+
+      <a
+        href={GOOGLE_MAPS_LIST_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border border-larch-green/20 bg-larch-cream px-3.5 py-1.5 text-xs font-bold text-larch-green transition-colors hover:border-larch-green/40 hover:bg-larch-green/5"
+      >
+        <span>Open in Google Maps</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Neighborhood filter -->
+  <section aria-label="Filter by neighborhood" class="pb-5">
+    <div class="flex flex-wrap gap-2" id="neighborhood-filters">
+      {
+        neighborhoods.map((neighborhood, i) => (
+          <button
+            type="button"
+            data-filter={neighborhood}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class:list={[
+              "filter-pill cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors",
+              i === 0
+                ? "bg-larch-green text-larch-bg"
+                : "border border-larch-slate/15 bg-larch-bg text-larch-slate/75 hover:border-larch-green/40 hover:text-larch-green",
+            ]}
+          >
+            {neighborhood}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Map -->
+  <section aria-label="Seattle coffee shop map" class="pb-10">
+    <div
+      id="seattle-map"
+      data-shops={JSON.stringify(shops)}
+      class="z-0 h-[360px] w-full overflow-hidden rounded-2xl border border-larch-slate/12 sm:h-[430px]"
+    >
+    </div>
+  </section>
+
+  <!-- Shop list -->
+  <section aria-label="Seattle coffee shops">
+    <ul
+      id="shop-list"
+      class="divide-y divide-larch-slate/10 border-t border-larch-slate/10"
+    >
+      {
+        shops.map((shop) => (
+          <li
+            id={`shop-${shop.id}`}
+            data-shop-id={shop.id}
+            data-neighborhood={shop.neighborhood}
+            class="shop-item flex items-start gap-4 py-4 transition-colors"
+          >
+            <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-larch-slate/10 bg-larch-cream sm:h-[72px] sm:w-[72px]">
+              {shop.image ? (
+                <img
+                  src={shop.image}
+                  alt={shop.name}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class:list={[
+                    "h-full w-full",
+                    shop.imageFit === "contain"
+                      ? "object-contain p-2"
+                      : "object-cover",
+                  ]}
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                />
+              ) : null}
+              <div
+                aria-hidden="true"
+                style={shop.image ? "display:none;" : "display:flex;"}
+                class="h-full w-full items-center justify-center bg-gradient-to-br from-larch-cream to-larch-green/10 text-lg font-extrabold text-larch-green/60"
+              >
+                {shop.name.charAt(0).toUpperCase()}
+              </div>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <a
+                    href={shop.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-baseline gap-1 font-bold text-larch-green transition-colors hover:text-larch-slate"
+                  >
+                    <span>{shop.name}</span>
+                    <span
+                      aria-hidden="true"
+                      class="text-xs text-larch-slate/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-larch-green"
+                    >
+                      &nearr;
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-focus-shop={shop.id}
+                    class="focus-pin-btn cursor-pointer text-xs font-semibold text-larch-slate/45 transition-colors hover:text-larch-green"
+                  >
+                    Show on map
+                  </button>
+                </div>
+
+                <span class="shrink-0 text-xs font-medium text-larch-slate/60">
+                  {shop.neighborhood}
+                </span>
+              </div>
+
+              <p class="mt-1 text-sm leading-relaxed text-larch-slate/80">
+                {shop.blurb}
+              </p>
+
+              {shop.note && (
+                <p class="mt-1.5 text-xs font-medium text-larch-green/85">
+                  Note: {shop.note}
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import * as maplibregl from "maplibre-gl";
+  import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+  import type { CoffeeShop } from "../data/seattle-coffee";
+
+  maplibregl.setWorkerUrl(workerUrl);
+
+  const mapEl = document.getElementById("seattle-map");
+  if (mapEl) {
+    const shops: CoffeeShop[] = JSON.parse(mapEl.dataset.shops ?? "[]");
+
+    const LIGHT_STYLE = "https://tiles.openfreemap.org/styles/positron";
+    const DARK_STYLE = "https://tiles.openfreemap.org/styles/dark";
+
+    const getStyleUrl = (isDark: boolean) =>
+      isDark ? DARK_STYLE : LIGHT_STYLE;
+
+    let currentIsDark = document.documentElement.classList.contains("dark");
+
+    const map = new maplibregl.Map({
+      container: mapEl,
+      style: getStyleUrl(currentIsDark),
+      center: [-122.338, 47.638],
+      zoom: 11.4,
+      cooperativeGestures: true,
+      attributionControl: { compact: true },
+    });
+
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: false }),
+      "top-right",
+    );
+    map.addControl(new maplibregl.FullscreenControl(), "top-right");
+
+    const tintLightStyle = () => {
+      if (currentIsDark) return;
+      const style = map.getStyle();
+      if (!style?.layers) return;
+
+      for (const layer of style.layers) {
+        if (layer.id === "background" && layer.type === "background") {
+          map.setPaintProperty(layer.id, "background-color", "#FAF9F6");
+        } else if (layer.id === "water" && layer.type === "fill") {
+          map.setPaintProperty(layer.id, "fill-color", "#E3ECEF");
+        } else if (
+          (layer.id.includes("park") ||
+            layer.id.includes("wood") ||
+            layer.id.includes("grass")) &&
+          layer.type === "fill"
+        ) {
+          map.setPaintProperty(layer.id, "fill-color", "#EBF1EB");
+        }
+      }
+    };
+
+    map.on("style.load", tintLightStyle);
+
+    window.addEventListener("larch:theme-change", (e) => {
+      const nextIsDark =
+        (e as CustomEvent<{ dark: boolean }>).detail?.dark ?? false;
+      if (nextIsDark !== currentIsDark) {
+        currentIsDark = nextIsDark;
+        map.setStyle(getStyleUrl(currentIsDark));
+      }
+    });
+
+    const escapeHtml = (str: string) =>
+      str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const markers = new Map<
+      string,
+      { marker: maplibregl.Marker; el: HTMLDivElement; popup: maplibregl.Popup }
+    >();
+    let activeShopId: string | null = null;
+
+    const setActivePin = (id: string | null) => {
+      if (activeShopId && markers.has(activeShopId)) {
+        const prev = markers.get(activeShopId)!;
+        prev.el.classList.remove("larch-pin--active");
+        prev.popup.remove();
+      }
+      activeShopId = id;
+      if (id && markers.has(id)) {
+        markers.get(id)!.el.classList.add("larch-pin--active");
+      }
+    };
+
+    shops.forEach((shop) => {
+      const el = document.createElement("div");
+      el.className = "larch-pin";
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${shop.name} in ${shop.neighborhood}`);
+
+      const imageHtml = shop.image
+        ? `<div style="height:112px;width:100%;background:var(--color-larch-cream);border-bottom:1px solid color-mix(in srgb, var(--color-larch-slate) 12%, transparent);overflow:hidden;">
+            <img src="${escapeHtml(shop.image)}" alt="${escapeHtml(shop.name)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:${shop.imageFit === "contain" ? "contain;padding:12px;" : "cover;"}" onerror="this.parentElement.style.display='none';" />
+          </div>`
+        : "";
+
+      const noteHtml = shop.note
+        ? `<p style="margin:6px 0 0;font-size:11px;font-weight:600;color:var(--color-larch-green);">Note: ${escapeHtml(shop.note)}</p>`
+        : "";
+
+      const popup = new maplibregl.Popup({
+        offset: 14,
+        maxWidth: "256px",
+      }).setHTML(
+        `<div>
+          ${imageHtml}
+          <div style="padding:12px 14px;">
+            <div style="font-size:11px;font-weight:600;opacity:0.65;">${escapeHtml(shop.neighborhood)}</div>
+            <div style="margin-top:2px;font-size:14px;font-weight:800;color:var(--color-larch-green);">${escapeHtml(shop.name)}</div>
+            <p style="margin:6px 0 0;font-size:12px;opacity:0.88;">${escapeHtml(shop.blurb)}</p>
+            ${noteHtml}
+            <a href="${escapeHtml(shop.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--color-larch-green);text-decoration:none;">Open in Maps &nearr;</a>
+          </div>
+        </div>`,
+      );
+
+      popup.on("open", () => {
+        if (activeShopId && activeShopId !== shop.id) {
+          markers.get(activeShopId)?.el.classList.remove("larch-pin--active");
+        }
+        activeShopId = shop.id;
+        el.classList.add("larch-pin--active");
+      });
+
+      popup.on("close", () => {
+        if (activeShopId === shop.id) {
+          el.classList.remove("larch-pin--active");
+          activeShopId = null;
+        }
+      });
+
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat([shop.lng, shop.lat])
+        .setPopup(popup)
+        .addTo(map);
+
+      markers.set(shop.id, { marker, el, popup });
+    });
+
+    // "Show on map" buttons in the list
+    document
+      .querySelectorAll<HTMLButtonElement>(".focus-pin-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.focusShop;
+          if (!id) return;
+          const shop = shops.find((s) => s.id === id);
+          const entry = markers.get(id);
+          if (!shop || !entry) return;
+
+          mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          map.flyTo({ center: [shop.lng, shop.lat], zoom: 14.5, duration: 700 });
+          setActivePin(id);
+          entry.marker.togglePopup();
+        });
+      });
+
+    // Neighborhood filter pills (syncs both list & map)
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
+    const items = document.querySelectorAll<HTMLLIElement>(".shop-item");
+
+    const activeClasses = ["bg-larch-green", "text-larch-bg"];
+    const inactiveClasses = [
+      "border",
+      "border-larch-slate/15",
+      "bg-larch-bg",
+      "text-larch-slate/75",
+      "hover:border-larch-green/40",
+      "hover:text-larch-green",
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.filter ?? "All";
+
+        buttons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute("aria-pressed", String(isSelected));
+          if (isSelected) {
+            b.classList.remove(...inactiveClasses);
+            b.classList.add(...activeClasses);
+          } else {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          }
+        });
+
+        const visibleCoords: [number, number][] = [];
+
+        items.forEach((item) => {
+          const match =
+            selected === "All" || item.dataset.neighborhood === selected;
+          item.classList.toggle("hidden", !match);
+        });
+
+        setActivePin(null);
+
+        shops.forEach((shop) => {
+          const entry = markers.get(shop.id);
+          if (!entry) return;
+          const match = selected === "All" || shop.neighborhood === selected;
+          entry.el.style.display = match ? "" : "none";
+          if (match) {
+            visibleCoords.push([shop.lng, shop.lat]);
+          }
+        });
+
+        if (selected === "All") {
+          map.flyTo({ center: [-122.338, 47.638], zoom: 11.4, duration: 700 });
+        } else if (visibleCoords.length === 1) {
+          map.flyTo({ center: visibleCoords[0], zoom: 14.5, duration: 700 });
+        } else if (visibleCoords.length > 1) {
+          const bounds = visibleCoords.reduce(
+            (b, coord) => b.extend(coord),
+            new maplibregl.LngLatBounds(visibleCoords[0], visibleCoords[0]),
+          );
+          map.fitBounds(bounds, { padding: 56, maxZoom: 14.5, duration: 700 });
+        }
+      });
+    });
+  }
+</script>

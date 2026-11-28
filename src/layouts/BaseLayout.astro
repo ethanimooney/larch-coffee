@@ -33,8 +33,22 @@ const pageTitle = title === "larch coffee" ? title : `${title} — larch coffee`
       rel="stylesheet"
     />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("theme") || "light";
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        const isDark =
+          stored === "dark" || (stored === "system" && prefersDark);
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.dataset.themeMode = stored;
+      })();
+    </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-white text-larch-slate">
+  <body
+    class="flex min-h-screen flex-col bg-larch-bg text-larch-slate transition-colors duration-200"
+  >
     <Header />
     <main class="mx-auto w-full max-w-2xl flex-1 px-6 pt-12">
       <slot />
